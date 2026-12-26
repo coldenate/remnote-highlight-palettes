@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes · Palette fixture</title>
+<style>
+  body { color-scheme: light; background: #fff; color: #292936; margin: 0; font: 16px/1.6 system-ui,sans-serif; --edge: #c8ccd8; --link: #23498f; }
+  body.dark { color-scheme: dark; background: #232329; color: #fff; --edge: #5e6374; --link: #b9d4ff; }
+  main { max-width: 690px; margin: 4vh auto; padding: 0 18px; }
+  header, nav { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+  label, header, output { font-size: 13px; font-weight: 600; }
+  header { margin-bottom: 20px; letter-spacing: .05em; text-transform: uppercase; }
+  article { margin: 22px 0; border-block: 1px solid var(--edge); padding: 20px 0; line-height: 1.9; }
+  h1 { font-size: 24px; line-height: 1.25; margin: 0 0 12px; }
+  p { margin: 6px 0; }
+  a { color: var(--link); }
+  button, select { background: transparent; color: inherit; font: 500 14px system-ui; border: 1px solid var(--edge); border-radius: 7px; padding: 7px 10px; min-height: 36px; }
+  select { display: block; margin-top: 4px; }
+  span { border-radius: 3px; }
+  #swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin-top: 20px; }
+  #swatches span { display: block; text-align: center; font-weight: 550; }
+  output { display: block; margin-top: 14px; }
+  dialog { padding: 0; border: 1px solid var(--edge); border-radius: 12px; width: min(420px, 95vw); }
+  dialog::backdrop { background: #151b2d66; }
+  iframe { border: 0; display: block; width: 100%; }
+  iframe[hidden] { display: none; }
+</style>
+<body class="light">
+<main>
+  <header>Accessible Highlights and Font Palettes · Isolated fixture</header>
+  <nav aria-label="Fixture settings">
+    <label>Theme<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <div id="settings" style="display:contents"></div>
+    <button id="preview" disabled>Preview</button>
+  </nav>
+  <article class="rem-text">
+    <h1>Tide pools at low water</h1>
+    <p>Look for <span class="highlight-color--blue"><strong>blue <em>mussels</em></strong></span>, <span class="highlight-color--green">sea lettuce</span> and <span class="highlight-color--yellow">golden algae</span>.</p>
+    <p>Record <span class="text-color--blue">depth</span>, <span class="text-color--green">growth</span> and <span class="text-color--yellow">sunlight</span>. Mark <span class="text-color--purple highlight-color--yellow">new colonies</span> on the <a href="#key">field map</a>.</p>
+    <p id="key">Custom ink: <span style="color:#ffe6c4;background:#6d354a">west shore</span> · <a href="#key"><span class="text-color--blue">survey notes</span></a></p>
+    <div id="swatches"></div>
+  </article>
+  <nav aria-label="Fixture tests"><button id="toggle" disabled>Disable</button><button id="run" disabled>Run checks</button></nav>
+  <output id="status">Loading sandbox…</output>
+  <div hidden>
+    <div class="rn-popup__content"><span data-icon="a-letter" class="text-color--blue">A</span></div>
+    <div class="pdf-theme-dark"><span class="highlight-color--blue">PDF</span></div>
+    <div class="handwriting"><span class="text-color--blue">Ink</span></div>
+    <span class="highlight-color--blue">Unrelated theme element</span>
+  </div>
+  <dialog aria-label="Accessible Highlights and Font Palettes"><iframe title="Preview" sandbox="allow-scripts"></iframe></dialog>
+</main>
+<script type="module" src="fixture.js"></script>
+</body>
+</html>

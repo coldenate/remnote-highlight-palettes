@@ -1,0 +1,12 @@
+{
+  "manifestVersion": 1,
+  "id": "remnote-highlight-palettes",
+  "name": "Accessible Highlights and Font Palettes",
+  "version": { "major": 1, "minor": 1, "patch": 0 },
+  "author": "coldenate",
+  "repoUrl": "https://github.com/coldenate/remnote-highlight-palettes",
+  "description": "Preview and choose Soft or High Contrast colors for inline highlights and text in light and dark mode without changing your notes.",
+  "requestNative": false,
+  "enableOnMobile": false,
+  "requiredScopes": [{ "type": "FocusedSubtree", "level": "Read" }]
+}

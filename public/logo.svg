@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Accessible Highlights and Font Palettes</title>
+  <defs>
+    <linearGradient id="base" x1="0%" y1="0%" x2="83%" y2="100%">
+      <stop offset="0%" stop-color="#B6EBEE"/>
+      <stop offset="62%" stop-color="#D8BCF5"/>
+      <stop offset="100%" stop-color="#91C6ED"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="3" flood-color="#655096" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#base)"/>
+  <g filter="url(#shadow)" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M45 63 73 35Q79 29 85 35L93 43Q99 49 93 55L65 83Z"/>
+    <path d="M45 63 40 73 31 82H46L52 78 65 83Z" fill="white" stroke="none"/>
+    <path d="M31 96H81"/>
+  </g>
+</svg>

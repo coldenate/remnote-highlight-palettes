@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible Highlights and Font Palettes</title>
+</head>
+<body>
+  <script>
+    const entry = new URLSearchParams(location.search).get('widgetName');
+    if (entry === 'index' || entry === 'preview') {
+      const script = document.createElement('script');
+      script.src = entry === 'index' ? 'index.js' : 'preview.js';
+      document.body.append(script);
+    }
+  </script>
+</body>
+</html>
