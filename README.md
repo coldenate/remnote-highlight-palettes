@@ -64,4 +64,4 @@ The styles rely on `body.light` and `body.dark`, built-in `.highlight-color--NAM
 
 ## License
 
-By **coldenate**. This project is `UNLICENSED`; no open-source license is granted. See [third-party notices](THIRD-PARTY.txt) for bundled dependencies and their respective terms.
+Copyright © 2026 coldenate. This plugin is available under the [MIT License](LICENSE.txt). Bundled dependencies retain their own licenses. See the [third-party notices](THIRD-PARTY.txt).

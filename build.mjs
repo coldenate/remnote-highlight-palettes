@@ -19,6 +19,7 @@ for (const name of ['manifest.json', 'index.html', 'App.css', 'logo.svg', 'palet
   files[name] = await readFile(`public/${name}`);
 }
 // Public assets sit beside the README in the installation ZIP.
+files['LICENSE.txt'] = await readFile('LICENSE.txt');
 files['README.md'] = Buffer.from((await read('README.md')).replaceAll('](public/', ']('));
 let notices = await read('THIRD-PARTY.txt');
 for (const name of ['react', 'react-dom', 'scheduler', 'object-assign', 'mitt', 'nanoid', 'underscore', 'zod']) {
