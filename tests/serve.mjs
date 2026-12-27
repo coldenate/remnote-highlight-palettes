@@ -5,7 +5,7 @@ import { extname } from 'node:path';
 const port = Number(process.env.PORT ?? 4313);
 const types = { '.png': 'image/png', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const files = new Map([['/', 'tests/note.html'], ['/fixture.js', 'tests/fixture.js']]);
-for (const file of ['index.html', 'index.js', 'preview.js', 'App.css', 'manifest.json', 'logo.svg', 'screenshot.png', 'dark.png', 'README.md', 'THIRD-PARTY.txt']) {
+for (const file of ['index.html', 'index.js', 'preview.js', 'App.css', 'manifest.json', 'logo.svg', 'logo.png', 'screenshot.png', 'dark.png', 'README.md', 'THIRD-PARTY.txt']) {
   files.set(`/dist/${file}`, `dist/${file}`);
 }
 createServer(async (req, res) => {

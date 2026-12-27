@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "remnote-highlight-palettes",
   "name": "Accessible Highlights and Font Palettes",
-  "version": { "major": 1, "minor": 1, "patch": 0 },
+  "version": { "major": 1, "minor": 1, "patch": 1 },
   "author": "coldenate",
   "repoUrl": "https://github.com/coldenate/remnote-highlight-palettes",
   "supportUrl": "https://github.com/coldenate/remnote-highlight-palettes/issues",

@@ -15,7 +15,7 @@ await rm('PluginZip.zip', { force: true });
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist');
 const files = {};
-for (const name of ['manifest.json', 'index.html', 'App.css', 'logo.svg', 'screenshot.png', 'dark.png']) {
+for (const name of ['manifest.json', 'index.html', 'App.css', 'logo.svg', 'logo.png', 'screenshot.png', 'dark.png']) {
   files[name] = await readFile(`public/${name}`);
 }
 // Public assets sit beside the README in the installation ZIP.
