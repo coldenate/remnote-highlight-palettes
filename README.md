@@ -1,6 +1,10 @@
 # Accessible Highlights and Font Palettes
 
+[![Install from the RemNote marketplace](https://raw.githubusercontent.com/coldenate/remnote-highlight-palettes/main/.github/badges/remnote.svg)](https://www.remnote.com/plugins/remnote-highlight-palettes) [![GitHub release v1.1.0](https://raw.githubusercontent.com/coldenate/remnote-highlight-palettes/main/.github/badges/v1.1.0.svg)](https://github.com/coldenate/remnote-highlight-palettes/releases/tag/v1.1.0)
+
 Give RemNote’s inline highlights and text colors a softer look or stronger contrast. Set light and dark mode independently. Your existing notes pick up the new colors without changing their contents.
+
+[Install from the RemNote marketplace](https://www.remnote.com/plugins/remnote-highlight-palettes) or search for **Accessible Highlights and Font Palettes** in **Settings → Plugins**.
 
 ![Light mode with the Soft preset in RemNote Guest. Nine labeled rows compare highlights with font colors.](public/screenshot.png) ![Dark mode with the High Contrast preset in RemNote Guest. The same nine colors appear on a dark surface.](public/dark.png)
 
