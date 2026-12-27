@@ -4,6 +4,11 @@ import { labels, modes, stylesheet } from './palettes.ts';
 const ids = { light: 'palette-light', dark: 'palette-dark' };
 const options = Object.entries(labels).map(([value, label]) => ({ key: value, value, label }));
 
+export function notify(plugin: RNPlugin, message: string) {
+  // A failed or delayed host notification must not block future settings changes.
+  void plugin.app.toast(message).catch(() => {});
+}
+
 export function createController(plugin: RNPlugin, changedEvent: string) {
   let stopped = false;
   let busy = false;
@@ -18,16 +23,20 @@ export function createController(plugin: RNPlugin, changedEvent: string) {
     try {
       while (dirty && !stopped) {
         dirty = false;
-        const [light, dark] = await Promise.all(modes.map(mode => plugin.settings.getSetting(ids[mode])));
-        if (dirty || stopped) continue;
-        const css = stylesheet({ light, dark });
-        if (css !== applied) {
+        try {
+          const [light, dark] = await Promise.all(modes.map(mode => plugin.settings.getSetting(ids[mode])));
+          if (dirty || stopped) continue;
+          const css = stylesheet({ light, dark });
+          if (css === applied) continue;
+          // A rejected call can leave the host's actual stylesheet uncertain.
+          applied = undefined;
           await plugin.app.registerCSS('inline-palettes', css);
           applied = css;
+        } catch {
+          // If another change arrived, continue the loop using the latest settings.
+          if (!dirty && !stopped) notify(plugin, 'Could not refresh palettes. Change the setting again or reload the plugin.');
         }
       }
-    } catch {
-      if (!stopped) await plugin.app.toast('Could not refresh palettes. Reopen plugin settings and try again.');
     } finally {
       busy = false;
     }

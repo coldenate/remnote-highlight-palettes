@@ -1,5 +1,5 @@
 import { renderWidget, usePlugin } from '@remnote/plugin-sdk';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { labels, names, palettes, type Choice, type Mode } from '../palettes.ts';
 
 function Preview() {
@@ -7,11 +7,25 @@ function Preview() {
   const [mode, setMode] = useState<Mode>(() => document.body.classList.contains('dark') ? 'dark' : 'light');
   const [choice, setChoice] = useState<Choice>('soft');
   const colors = palettes[mode][choice];
-  const close = () => void plugin.widget.closePopup(true);
+  const [closeFailed, setCloseFailed] = useState(false);
+  const close = useCallback(() => {
+    void plugin.widget.closePopup(true).catch(() => setCloseFailed(true));
+  }, [plugin]);
+
+  useEffect(() => {
+    // Clicking a sample can put focus on the sandbox body, outside the controls.
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        event.preventDefault();
+        close();
+      }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [close]);
 
   return (
     <main className="palette-preview" onKeyDown={event => {
-      if (event.key === 'Escape') close();
       if (event.key === 'Tab') {
         const controls = event.currentTarget.querySelectorAll<HTMLElement>('select, button');
         const first = controls[0];
@@ -50,6 +64,7 @@ function Preview() {
           })}</tbody>
         </table>
       </div>
+      {closeFailed && <p role="alert">Could not close the preview. Try Close again.</p>}
       <button type="button" onClick={close}>Close</button>
     </main>
   );
