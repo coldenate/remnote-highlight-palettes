@@ -112,3 +112,97 @@ for (const disable of [false, true]) {
     assert.deepEqual(writes, disable ? [] : [stylesheet({ light: 'default', dark: 'contrast' })]);
   });
 }
+
+for (const failure of ['read', 'write']) {
+  test(`a rejected ${failure} cannot discard a queued reset`, async () => {
+    const { values, listeners, plugin, sheets } = host();
+    const messages = [];
+    plugin.app.toast = async text => messages.push(text);
+    const controller = createController(plugin, 'setting.changed');
+    await controller.start();
+
+    const started = Promise.withResolvers();
+    const delayed = Promise.withResolvers();
+    const [api, method] = failure === 'read'
+      ? [plugin.settings, 'getSetting']
+      : [plugin.app, 'registerCSS'];
+    const original = api[method];
+    api[method] = () => {
+      api[method] = original;
+      started.resolve();
+      return delayed.promise;
+    };
+    values['palette-light'] = 'contrast';
+    const pending = listeners.get('palette-light')();
+    await started.promise;
+    values['palette-light'] = values['palette-dark'] = 'default';
+    await listeners.get('palette-dark')();
+    delayed.reject(new Error('interrupted'));
+    await pending;
+    assert.equal(sheets.get('inline-palettes'), '');
+    assert.deepEqual(messages, []);
+  });
+}
+
+test('retrying a previous selection repairs an unacknowledged CSS write', async () => {
+  const { values, listeners, plugin, sheets } = host();
+  const controller = createController(plugin, 'setting.changed');
+  await controller.start();
+  const before = sheets.get('inline-palettes');
+
+  const register = plugin.app.registerCSS;
+  plugin.app.registerCSS = async (id, css) => {
+    plugin.app.registerCSS = register;
+    await register(id, css);
+    throw Error('acknowledgement lost');
+  };
+  let errors = 0;
+  plugin.app.toast = async () => { errors++; };
+  values['palette-light'] = 'contrast';
+  await listeners.get('palette-light')();
+  assert.notEqual(sheets.get('inline-palettes'), before);
+  values['palette-light'] = 'soft';
+  await listeners.get('palette-light')();
+  assert.equal(sheets.get('inline-palettes'), before);
+  assert.equal(errors, 1);
+});
+
+test('disable during a rejected CSS write drops queued work and notifications', async () => {
+  const { values, listeners, plugin, writes } = host();
+  const controller = createController(plugin, 'setting.changed');
+  await controller.start();
+
+  const started = Promise.withResolvers();
+  const delayed = Promise.withResolvers();
+  const messages = [];
+  plugin.app.toast = async text => messages.push(text);
+  plugin.app.registerCSS = () => {
+    started.resolve();
+    return delayed.promise;
+  };
+  values['palette-light'] = 'contrast';
+  const pending = listeners.get('palette-light')();
+  await started.promise;
+  values['palette-dark'] = 'default';
+  await listeners.get('palette-dark')();
+  controller.stop();
+  delayed.reject(new Error('disabled'));
+  await pending;
+  assert.equal(listeners.size, 0);
+  assert.equal(writes.length, 1);
+  assert.deepEqual(messages, []);
+});
+
+test('a failed notification does not block the next setting change', async () => {
+  const { values, listeners, plugin, sheets } = host();
+  const controller = createController(plugin, 'setting.changed');
+  await controller.start();
+  const read = plugin.settings.getSetting;
+  plugin.settings.getSetting = async () => { throw Error('unavailable'); };
+  plugin.app.toast = async () => { throw Error('notifications unavailable'); };
+  await listeners.get('palette-light')();
+  plugin.settings.getSetting = read;
+  values['palette-light'] = values['palette-dark'] = 'default';
+  await listeners.get('palette-dark')();
+  assert.equal(sheets.get('inline-palettes'), '');
+});
