@@ -6,5 +6,9 @@ globalThis.self = globalThis;
 const { default: sdk } = await import('@remnote/plugin-sdk');
 const result = sdk.parseManifest(JSON.parse(await readFile('public/manifest.json', 'utf8')));
 assert.ok(result.success, JSON.stringify(result.errors));
-for (const file of ['README.md', 'public/logo.svg', 'public/palettes.svg']) assert.ok((await readFile(file, 'utf8')).trim(), file);
-console.log('SDK manifest OK, README and both SVGs present');
+for (const file of ['README.md', 'public/logo.svg']) assert.ok((await readFile(file, 'utf8')).trim(), file);
+for (const file of ['public/screenshot.png', 'public/dark.png']) {
+  const header = (await readFile(file)).subarray(0, 8);
+  assert.ok(header.equals(Buffer.from('89504e470d0a1a0a', 'hex')), file);
+}
+console.log('SDK manifest OK, README, logo and screenshots present');

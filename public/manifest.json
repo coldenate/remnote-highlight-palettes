@@ -5,7 +5,9 @@
   "version": { "major": 1, "minor": 1, "patch": 0 },
   "author": "coldenate",
   "repoUrl": "https://github.com/coldenate/remnote-highlight-palettes",
-  "description": "Preview and choose Soft or High Contrast colors for inline highlights and text in light and dark mode without changing your notes.",
+  "supportUrl": "https://github.com/coldenate/remnote-highlight-palettes/issues",
+  "changelogUrl": "https://github.com/coldenate/remnote-highlight-palettes/blob/main/CHANGELOG.md",
+  "description": "Preview Soft and High Contrast palettes for inline highlights and text colors. Choose separate presets for light and dark mode without editing your notes.",
   "requestNative": false,
   "enableOnMobile": false,
   "requiredScopes": [{ "type": "FocusedSubtree", "level": "Read" }]
